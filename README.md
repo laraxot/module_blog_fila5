@@ -1,84 +1,67 @@
 ---
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
+title: "Blog"
+type: module-readme
+status: active
+created: 2026-12-05
+updated: 2026-12-05
+tags: [blog, articles, categories, editorial, laravel-module]
 ---
 
-# 📰 Blog
+<div align="center">
 
-[![Stars](https://img.shields.io/github/stars/laraxot/module_blog_fila5?style=plastic&color=yellow)]()
-[![Forks](https://img.shields.io/github/forks/laraxot/module_blog_fila5?style=plastic&color=green)]()
-[![Issues](https://img.shields.io/github/issues/laraxot/module_blog_fila5?style=plastic&color=red)]()
-[![License](https://img.shields.io/github/license/laraxot/module_blog_fila5?style=plastic&color=blue)]()
-[![Last Commit](https://img.shields.io/github/last-commit/laraxot/module_blog_fila5?style=plastic&color=purple)]()
-[![Release](https://img.shields.io/github/v/release/laraxot/module_blog_fila5?style=plastic&color=orange&display_name=release)]()
-[![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge)](https://php.net/)
-[![Filament](https://img.shields.io/badge/Filament-5-ffab00?style=for-the-badge)](https://filamentphp.com/)
-[![Laravel](https://img.shields.io/badge/Laravel-13-red?style=for-the-badge)](https://laravel.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-Modular-purple?style=plastic)]()
-]()
+# Blog
 
-> **Editoria viva, SEO-friendly, pronta all'uso**  
-> Notizie e comunicati. Articoli, categorie, SEO-friendly — contenuto editoriale vivo.
+**Articoli, categorie e contenuto editoriale per applicazioni Laravel**
 
-## 🎯 La Visione
+[![PHP](https://img.shields.io/badge/PHP-%5E8.1-777BB4.svg)](https://php.net)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20.svg)](https://laravel.com)
+[![Filament](https://img.shields.io/badge/Filament-5.x-FFAB00.svg)](https://filamentphp.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
-Crediamo che il software debba essere **chiaro, modulare e potente**. Ogni modulo è stato pensato per risolvere problemi reali con soluzioni eleganti.
+<img src="https://raw.githubusercontent.com/laraxot/module_blog_fila5/dev/docs/img/page_list.jpg" alt="Elenco pagine nel pannello Filament" width="880">
 
-## Perché esiste questo modulo?
+</div>
 
-**Notizie e comunicati. Articoli, categorie, SEO-friendly — contenuto editoriale vivo.**
+Modulo Laravel per la gestione di **blog, articoli, categorie e contenuti editoriali**: modelli, pannello Filament, blocchi per il front office e feed RSS.
 
-In un mondo dove la complessità è l'avere, abbiamo scritto codice semplice. Questo modulo non è solo una libreria: è una **promessa di qualità** mantenuta.
+È un package standalone: l'applicazione ospite decide branding, tema, ruoli e configurazione. Le dipendenze dichiarate in `module.json` sono `Xot`, `UI`, `Lang` e `Cms`.
 
-## 🧘 I Principi Zen (e la nostra filosofia)
+## Cosa fa
 
-1. **Semplicità vince sulla complessità** - Il codice chiaro è più potente di mille righe di commenti.
-2. **Modulare è dare vita** - Ogni pezzo può vivere da solo, ma insieme diventa un universo.
-3. **Documentare è onniscienza** - La mancanza di documentazione è la paura del futuro.
-4. **Testare è fidarsi** - Non fidarsi del proprio codice è fidarsi del caos.
-5. **Rifattorizzare è crescere** - Lentamente, incrementalmente, diventiamo migliori.
+- **Modelli editoriali**: `Article`, `Category`, `Banner`, `TextWidget`, `Tag`, `Profile` e correlati
+- **Pannello Filament** con risorse per articoli, banner, categorie e widget testuali
+- **Blocchi front office** (card articolo, liste, banner, ricerca) componibili nel tema ospite
+- **Feed RSS** tramite `spatie/laravel-feed` e albero categorie con `staudenmeir/laravel-adjacency-list`
+- **Percorsi sitemap** per gli articoli pubblicati via `Seo\Contracts\SitemapPathsContract`
+- Azioni di formattazione, traduzione e import in `app/Actions/`
 
-## 💎 Le sue Superpoteri
+## Documentazione
 
-- **Architettura modulare** - Separazione netta tra logica di business e presentazione
-- **PHPStan Level 10** - Massima sicurezza tipizzazione
-- **PSR-12** - Codice che parla lo stesso linguaggio del mondo
-- **Filament 5** - Admin panel d'eccellenza
-- **XotBase** - Pattern consolidati che funzionano
+| Risorsa | Link |
+|---|---|
+| Indice operativo | [docs/00-index.md](docs/00-index.md) |
+| Ingresso del modulo | [docs/README.md](docs/README.md) |
+| Mappa documentazione | [docs/index.md](docs/index.md) |
+| Decisioni architetturali (ADR) | [docs/adr/](docs/adr/) |
+| Contratti | [docs/contracts/](docs/contracts/) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
+| Leggi del repository | [.github/README.md](.github/README.md) |
 
-## 📖 Documentazione
+## Sviluppo
 
-| Lingua | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
-| 🎯 Esempi | [docs/examples/](./docs/examples/) |
+- Branch di lavoro: `dev` (mai creare branch aggiuntivi)
+- Stack: PHP ^8.1, Laravel 13, Filament 5
+- PHPStan con la configurazione dell'applicazione ospite; i test girano nel contesto Laravel host
+- Documentazione in `docs/`: massimo 100 file `.md`, nomi in kebab-case senza date nel filename
 
-## 🔧 Tecnologie chiave
+## Contribuire
 
-**Stack principale:** Laravel 13, Filament v5, XotBase, SeoModule
-
-**Keywords:** Content, SEO, Editorial
-
-## 🚀 Pronte all'uso
-
-Importa, installa, configura. Il resto ci penseremo noi.
+1. Apri una issue su [GitHub](https://github.com/laraxot/module_blog_fila5/issues) per proporre modifiche
+2. Commit con [Conventional Commits](https://www.conventionalcommits.org/) citando l'issue: `docs(readme): ... (#N)`
+3. I test vengono eseguiti nell'applicazione Laravel ospite
+4. Le decisioni architetturali vanno registrate in `docs/adr/`; i contratti in `docs/contracts/`
 
 ---
 
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
-**Modulo** `Blog` · **Laraxot** · PHPStan 10 · Filament 5
+**Modulo** `blog` · **Laraxot ecosystem** · MIT
