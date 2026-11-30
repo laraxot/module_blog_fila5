@@ -7,8 +7,6 @@ updated: 2026-12-05
 tags: [blog, articles, categories, editorial, laravel-module]
 ---
 
-<div align="center">
-
 # Blog
 
 **Articoli, categorie e contenuto editoriale per applicazioni Laravel**
@@ -20,8 +18,6 @@ tags: [blog, articles, categories, editorial, laravel-module]
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
 <img src="https://raw.githubusercontent.com/laraxot/module_blog_fila5/dev/docs/img/page_list.jpg" alt="Elenco pagine nel pannello Filament" width="880">
-
-</div>
 
 Modulo Laravel per la gestione di **blog, articoli, categorie e contenuti editoriali**: modelli, pannello Filament, blocchi per il front office e feed RSS.
 
