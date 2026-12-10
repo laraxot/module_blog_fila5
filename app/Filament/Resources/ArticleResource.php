@@ -16,7 +16,6 @@ class ArticleResource extends LangBaseResource
 
     protected static ?string $model = Article::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
     // protected static \BackedEnum|string|null $navigationIcon = 'icon-article';
 
     /**

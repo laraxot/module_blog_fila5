@@ -20,7 +20,6 @@ class TextWidgetResource extends XotBaseResource
     // protected static ?string $model = TextWidget::class;
 
     // protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static string|\BackedEnum|null $navigationIcon = 'ui-widgets';
 
     /**
      * Ritorna i campi del form (compatibilità con XotBaseResource).
