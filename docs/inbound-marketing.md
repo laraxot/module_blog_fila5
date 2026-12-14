@@ -21,8 +21,8 @@ destinatario, problema, evidenza, data di revisione e CTA non aggressiva.
 - Adattamento locale: [afc-pattern-adaptation.md](./afc-pattern-adaptation.md)
 - Blueprint Filament: [blueprints/inbound-blog-events.md](./blueprints/inbound-blog-events.md)
 - Audit Ponytail: [blueprints/inbound-blog-events-ponytail-audit.md](./blueprints/inbound-blog-events-ponytail-audit.md)
-- Stories: [playbook](./stories/inbound-playbook-resources.story.md) ·
-  [demo seeder](./stories/inbound-demo-content-seeder.story.md) · indice Fixcity
+- Stories: [playbook](./stories/0009-inbound-playbook-resources.story.md) ·
+  [demo seeder](./stories/0005-inbound-demo-content-seeder.story.md) · indice Fixcity
 - Dominio: **post** agnostico · `content_type=post|event` · model PHP `Article`
   ([brainstorming post](../archive/docs-legacy/brainstorming-post-vs-article.md))
 - Verdict Event: **no** modulo Event ora

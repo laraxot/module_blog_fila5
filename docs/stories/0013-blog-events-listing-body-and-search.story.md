@@ -9,8 +9,8 @@ qmd: "blog events pagination article body search modal"
 issues: []
 discussions: []
 related:
-  - blog-public-index.story.md
-  - events-public-index.story.md
+  - 0018-blog-public-index.story.md
+  - 0019-events-public-index.story.md
 ---
 
 # Story

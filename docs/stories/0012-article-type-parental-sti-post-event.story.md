@@ -8,7 +8,7 @@ updated: 2026-10-26
 tags: [bmad, story, blog, parental, sti, events, posts]
 qmd: "article type parental sti post event content_type removed childTypes Post Event"
 related:
-  - ./blog-events-listing-body-and-search.story.md
+  - ./0013-blog-events-listing-body-and-search.story.md
 issues: []
 discussions: []
 ---

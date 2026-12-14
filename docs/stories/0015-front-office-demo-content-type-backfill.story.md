@@ -8,8 +8,8 @@ updated: 2026-10-26
 tags: [bmad, story, blog, events, tickets, parental, backfill, demo]
 qmd: "blog events vuoti type NULL content_type Parental backfill Post Event count zero popola front office"
 related:
-  - ./front-office-demo-content-population.story.md
-  - ./article-type-parental-sti-post-event.story.md
+  - ./0014-front-office-demo-content-population.story.md
+  - ./0012-article-type-parental-sti-post-event.story.md
   - ../bmad/content-type-contract.md
 issues: []
 discussions: []

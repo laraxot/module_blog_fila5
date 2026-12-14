@@ -9,11 +9,11 @@ updated: 2026-11-12
 tags: [bmad, ecc, blog, demo, seeder, i18n, f-08]
 qmd: "DemoArticleCatalog summary stringa unica it en de es card novita sintesi italiana seeder demo localizzazione"
 related:
-  - ./front-office-demo-content-population.story.md
-  - ./front-office-demo-content-type-backfill.story.md
-  - ./inbound-demo-content-seeder.story.md
-  - ../../../Cms/docs/stories/untranslated-detail-pages-indexing.story.md
-  - ../../../../Themes/Sixteen/docs/stories/front-office-production-readiness-audit.story.md
+  - ./0014-front-office-demo-content-population.story.md
+  - ./0015-front-office-demo-content-type-backfill.story.md
+  - ./0005-inbound-demo-content-seeder.story.md
+  - ../../../Cms/docs/stories/0027-untranslated-detail-pages-indexing.story.md
+  - ../../../../Themes/Sixteen/docs/stories/0028-front-office-production-readiness-audit.story.md
   - ../../../../Themes/Sixteen/docs/stories/home-news-grid-specificity.story.md
 issues: []
 discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/95"]
@@ -26,7 +26,7 @@ discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/95"]
 ## Fase BMAD
 
 **Analysis** chiusa con misura; **decisione aperta** (PO). Nessun codice scritto, **nessun seed rilanciato**. Origine: difetto `F-08` dell'audit anonimo
-([story madre](../../../../Themes/Sixteen/docs/stories/front-office-production-readiness-audit.story.md)). È il lato **dati** di [F-07](../../../Cms/docs/stories/untranslated-detail-pages-indexing.story.md), che è il lato regola.
+([story madre](../../../../Themes/Sixteen/docs/stories/0028-front-office-production-readiness-audit.story.md)). È il lato **dati** di [F-07](../../../Cms/docs/stories/0027-untranslated-detail-pages-indexing.story.md), che è il lato regola.
 
 ## Misura (2026-11-12)
 

@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace Modules\Blog\Tests\Feature;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\ArticleFactory;
@@ -47,11 +47,11 @@ class ArticleWorkflowTest extends TestCase
 
     /**
      * @param  array<string, mixed>  $attributes
-     * @return Collection<int, Article>
+     * @return EloquentCollection<int, Article>
      */
-    private function createArticles(int $count, array $attributes = []): Collection
+    private function createArticles(int $count, array $attributes = []): EloquentCollection
     {
-        /** @var Collection<int, Article> $articles */
+        /** @var EloquentCollection<int, Article> $articles */
         $articles = ArticleFactory::new()->count($count)->create($attributes);
 
         return $articles;

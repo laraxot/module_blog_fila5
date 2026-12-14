@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,7 +32,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property string|null $created_by
- * @property Collection<int, Article> $articles
+ * @property EloquentCollection<int, Article> $articles
  * @property int|null $articles_count
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
@@ -112,7 +112,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  *
  * @property string|null $icon
  * @property Banner|null $banner
- * @property Collection<int, Article> $categoryArticles
+ * @property EloquentCollection<int, Article> $categoryArticles
  * @property int|null $category_articles_count
  *
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
@@ -167,7 +167,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property-read string $path
  *
  * @method static Category|null first()
- * @method static Collection<int, Category> get()
+ * @method static EloquentCollection<int, Category> get()
  * @method static Category create(array<string, mixed> $attributes = [])
  * @method static Category firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|Category where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')

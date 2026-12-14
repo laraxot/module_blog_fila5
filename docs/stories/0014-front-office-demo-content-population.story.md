@@ -8,7 +8,7 @@ updated: 2026-10-26
 tags: [bmad, story, blog, seeders, demo, events, tickets]
 qmd: "demo content seeder posts events comments tickets populate front office DemoArticleCatalog FixcityDemoSeeder"
 related:
-  - ./article-type-parental-sti-post-event.story.md
+  - ./0012-article-type-parental-sti-post-event.story.md
 issues: []
 discussions: []
 ---
@@ -53,7 +53,7 @@ The user asked (2026-10-26): "popola il blog e gli eventi con cose adeguate, cre
 
 ## Correction (2026-10-26, evening)
 
-The figures above (14 articles, 547 tickets, 42 comments) were the seeder's own at that moment, not what the DB held later. The lists were empty because the older articles had `articles.type` NULL: see [front-office-demo-content-type-backfill](./front-office-demo-content-type-backfill.story.md).
+The figures above (14 articles, 547 tickets, 42 comments) were the seeder's own at that moment, not what the DB held later. The lists were empty because the older articles had `articles.type` NULL: see [front-office-demo-content-type-backfill](./0015-front-office-demo-content-type-backfill.story.md).
 
 Counts read from the DB at the end: 18 posts, 11 events, 538 tickets, 85 users (74 with `@fixcity.demo`), no article with `type` NULL.
 Verified on the dev site: blog, events and tickets answer 200 in `/it` and `/en`, with no raw lang keys and no legal-incomplete block; `/it/tickets/554`, `/298`, `/287`, `/it/blog/piano-asfaltature-autunno` and `/it/events/festa-delle-associazioni` answer 200.

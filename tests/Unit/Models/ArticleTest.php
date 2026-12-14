@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 namespace Modules\Blog\Tests\Unit\Models;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\ArticleFactory;
@@ -274,7 +274,7 @@ class ArticleTest extends TestCase
         $this->createArticle(['title' => 'Second', 'slug' => 'second', 'created_at' => now()]);
         $this->createArticle(['title' => 'Third', 'slug' => 'third', 'created_at' => now()->subDay()]);
 
-        /** @var Collection<int, Article> $ordered */
+        /** @var EloquentCollection<int, Article> $ordered */
         $ordered = Article::orderBy('created_at', 'asc')->get();
 
         $first = $ordered->get(0);

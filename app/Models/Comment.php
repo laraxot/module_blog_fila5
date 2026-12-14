@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,9 +31,9 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @property int|null $parent_id
  * @property Article|null $article
  * @property Profile|null $author
- * @property Collection<int, Comment> $childrens
+ * @property EloquentCollection<int, Comment> $childrens
  * @property int|null $childrens_count
- * @property Collection<int, Comment> $comments
+ * @property EloquentCollection<int, Comment> $comments
  * @property int|null $comments_count
  * @property Comment|null $parentComment
  * @property UserContract|null $user
@@ -89,7 +89,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @property int|null $media_count
  *
  * @method static Comment|null first()
- * @method static Collection<int, Comment> get()
+ * @method static EloquentCollection<int, Comment> get()
  * @method static Comment create(array<string, mixed> $attributes = [])
  * @method static Comment firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|Comment where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
