@@ -26,7 +26,7 @@ discussions: ["https://github.com/laraxot/theme_sixteen_fila5/discussions/95"]
 ## Fase BMAD
 
 **Analysis** chiusa con misura; **decisione aperta** (PO). Nessun codice scritto, **nessun seed rilanciato**. Origine: difetto `F-08` dell'audit anonimo
-([story madre](../../../../Themes/Sixteen/docs/stories/0028-front-office-production-readiness-audit.story.md)). È il lato **dati** di [F-07](../../../Cms/docs/stories/0027-untranslated-detail-pages-indexing.story.md), che è il lato regola.
+([story madre](../../../../Themes/Sixteen/docs/stories/0028-front-office-production-readiness-audit.story.md)). È il lato **dati** di [F-07](../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-b.md#0027-untranslated-detail-pages-indexing-story-e0899ceb5f), che è il lato regola.
 
 ## Misura (2026-11-12)
 

@@ -524,8 +524,8 @@ CREATE TABLE blog_revisions (
 - [Laravel Documentation](https://laravel.com/docs)
 
 ### 12.3 Related PRDs
-- [Cms Module PRD](../../Cms/docs/prd.md)
-- [Media Module PRD](../../Media/docs/PRD.md)
+- [Cms Module PRD](../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-e.md#prd-6e41214146)
+- [Media Module PRD](../../Media/docs/wiki/reference/raccolta-funzionalita.md#prd-f3f7b39d67)
 - [Seo Module PRD](../../Seo/docs/prd.md)
 - [Comment Module PRD](../../Comment/docs/prd.md)
 
