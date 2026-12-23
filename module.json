@@ -1,18 +1,34 @@
 {
-    "name": "Blog",
-    "alias": "blog",
-    "description": "Modulo per la gestione di blog, articoli, categorie e contenuti editoriali",
-    "keywords": ["blog", "articles", "categories", "content", "editorial"],
-    "priority": 10,
-    "active": 1,
-    "order": 10,
-    "providers": [
-        "Modules\\Blog\\Providers\\BlogServiceProvider",
-        "Modules\\Blog\\Providers\\Filament\\AdminPanelProvider"
-    ],
-    "aliases": {},
-    "files": [],
-    "requires": ["Xot", "UI", "Lang", "Cms"],
-    "minimumCoreVersion": "10.0",
-    "phpVersion": "^8.1"
+  "name": "Blog",
+  "alias": "blog",
+  "description": "Modulo Blog per Laraxot: articoli, categorie, banner, tag, feed e profili autore con pannello Filament. Laravel 13, Filament 5.",
+  "keywords": [
+    "blog",
+    "articles",
+    "categories",
+    "tags",
+    "feed",
+    "laravel",
+    "laravel-module",
+    "filament",
+    "laraxot",
+    "php"
+  ],
+  "priority": 10,
+  "active": 1,
+  "order": 10,
+  "providers": [
+    "Modules\\Blog\\Providers\\BlogServiceProvider",
+    "Modules\\Blog\\Providers\\Filament\\AdminPanelProvider"
+  ],
+  "aliases": {},
+  "files": [],
+  "requires": [
+    "Xot",
+    "UI",
+    "Lang",
+    "Cms"
+  ],
+  "minimumCoreVersion": "10.0",
+  "phpVersion": "^8.1"
 }
