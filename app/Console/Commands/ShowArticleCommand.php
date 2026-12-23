@@ -6,7 +6,7 @@ namespace Modules\Blog\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Modules\Blog\Models\Article;
 use Modules\Rating\Models\Rating;
@@ -49,9 +49,9 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @return Collection<int, Rating>
+     * @return EloquentCollection<int, Rating>
      */
-    private function loadRatings(Article $article): Collection
+    private function loadRatings(Article $article): EloquentCollection
     {
         return $article->ratings()
             ->where('user_id', null)
@@ -68,11 +68,11 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @param Collection<int, Rating> $ratings
+     * @param EloquentCollection<int, Rating> $ratings
      *
      * @return list<array<int|float|bool|string|null>>
      */
-    private function buildRatingRows(Article $article, Collection $ratings): array
+    private function buildRatingRows(Article $article, EloquentCollection $ratings): array
     {
         $rows = [];
         foreach ($ratings as $rating) {
@@ -87,13 +87,13 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @param Collection<int, Rating> $ratings
+     * @param EloquentCollection<int, Rating> $ratings
      *
      * @return array<int|float|bool|string|null>
      */
     private function buildRatingRow(
         Article $article,
-        Collection $ratings,
+        EloquentCollection $ratings,
         Rating $rating,
     ): array {
         $ratingId = $rating->getAttribute('id');
@@ -149,11 +149,11 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @param Collection<int, Rating> $ratings
+     * @param EloquentCollection<int, Rating> $ratings
      */
     private function loadRatingAggregates(
         Article $article,
-        Collection $ratings,
+        EloquentCollection $ratings,
         mixed $ratingId,
     ): Article {
         return $article->loadSum(['ratings as value_sum' => static function (Builder $query) use ($ratingId): void {

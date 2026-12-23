@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,7 +32,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property string|null $created_by
- * @property Collection<int, Article> $articles
+ * @property EloquentCollection<int, Article> $articles
  * @property int|null $articles_count
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
@@ -60,7 +60,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property int|null $children_count
  * @property Category|null $parent
  * @property mixed $post_counter
- * @property mixed $translations
+ * @property array<string, array<string, mixed>> $translations
  * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $ancestors The model's recursive parents.
  * @property int|null $ancestors_count
  * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $ancestorsAndSelf The model's recursive parents and itself.
@@ -85,29 +85,6 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property string|null $deleted_by
  * @property string|null $parent_id
  * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $children
- * @property int|null $children_count
- * @property Category|null $parent
- * @property mixed $post_counter
- * @property mixed $translations
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $ancestors The model's recursive parents.
- * @property int|null $ancestors_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $ancestorsAndSelf The model's recursive parents and itself.
- * @property int|null $ancestors_and_self_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $bloodline The model's ancestors, descendants and itself.
- * @property int|null $bloodline_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $childrenAndSelf The model's direct children and itself.
- * @property int|null $children_and_self_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $descendants The model's recursive children.
- * @property int|null $descendants_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $descendantsAndSelf The model's recursive children and itself.
- * @property int|null $descendants_and_self_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $parentAndSelf The model's direct parent and itself.
- * @property int|null $parent_and_self_count
- * @property Category|null $rootAncestor The model's topmost parent.
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $siblings The parent's other children.
- * @property int|null $siblings_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $siblingsAndSelf All the parent's children.
- * @property int|null $siblings_and_self_count
  *
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder|Category breadthFirst()
@@ -135,7 +112,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  *
  * @property string|null $icon
  * @property Banner|null $banner
- * @property Collection<int, Article> $categoryArticles
+ * @property EloquentCollection<int, Article> $categoryArticles
  * @property int|null $category_articles_count
  *
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
@@ -158,14 +135,6 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  *
  * @property ProfileContract|null $creator
  * @property ProfileContract|null $updater
- *
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> get($columns = ['*'])
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> get($columns = ['*'])
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> get($columns = ['*'])
- *
  * @property string|null $name
  *
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
@@ -198,7 +167,7 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property-read string $path
  *
  * @method static Category|null first()
- * @method static Collection<int, Category> get()
+ * @method static EloquentCollection<int, Category> get()
  * @method static Category create(array<string, mixed> $attributes = [])
  * @method static Category firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|Category where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')

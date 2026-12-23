@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Modules\Blog\Models;
 
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+<<<<<<< .merge_file_eQY4Q1
 use Illuminate\Database\Eloquent\Collection;
+=======
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+>>>>>>> .merge_file_d0jPB3
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Support\Carbon;
@@ -45,34 +49,34 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property string|null $updated_by
  * @property string|null $created_by
  * @property string|null $deleted_by
- * @property Collection<int, OauthClient> $clients
+ * @property EloquentCollection<int, OauthClient> $clients
  * @property int|null $clients_count
- * @property Collection<int, Comment> $commentatorComments
+ * @property EloquentCollection<int, Comment> $commentatorComments
  * @property int|null $commentator_comments_count
  * @property Team|null $currentTeam
  * @property TenantUser $pivot
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $full_name
  * @property DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property int|null $notifications_count
- * @property Collection<int, Team> $ownedTeams
+ * @property EloquentCollection<int, Team> $ownedTeams
  * @property int|null $owned_teams_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
  * @property ProfileContract|null $profile
- * @property Collection<int, Reaction> $reactions
+ * @property EloquentCollection<int, Reaction> $reactions
  * @property int|null $reactions_count
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
- * @property Collection<int, CommentNotificationSubscription> $subscriberNotificationSubscriptions
+ * @property EloquentCollection<int, CommentNotificationSubscription> $subscriberNotificationSubscriptions
  * @property int|null $subscriber_notification_subscriptions_count
  * @property Membership $membership
- * @property Collection<int, Team> $teams
+ * @property EloquentCollection<int, Team> $teams
  * @property int|null $teams_count
- * @property Collection<int, Tenant> $tenants
+ * @property EloquentCollection<int, Tenant> $tenants
  * @property int|null $tenants_count
- * @property Collection<int, OauthAccessToken> $tokens
+ * @property EloquentCollection<int, OauthAccessToken> $tokens
  * @property int|null $tokens_count
  *
  * @method static UserFactory factory($count = null, $state = [])

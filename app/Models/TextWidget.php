@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -65,7 +65,7 @@ use Webmozart\Assert\Assert;
  * @mixin Model
  *
  * @method static TextWidget|null first()
- * @method static Collection<int, TextWidget> get()
+ * @method static EloquentCollection<int, TextWidget> get()
  * @method static TextWidget create(array<string, mixed> $attributes = [])
  * @method static TextWidget firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|TextWidget where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')

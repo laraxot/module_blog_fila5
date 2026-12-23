@@ -72,6 +72,7 @@ graphify-out/
 .claude-audit/
 test-results/
 blog.code-workspace
+<<<<<<< .merge_file_j0kbsn
 
 <<<<<<< .merge_file_feli46
 # screenshot di comparazione visiva (artefatti locali)
@@ -81,3 +82,15 @@ docs/visual-comparison/
 # Lock dei pacchetti: le versioni le fissa il composer.lock della root
 *.lock
 >>>>>>> .merge_file_IGzL7C
+=======
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+tests/coverage-*.*
+docs/screenshots/
+tests/coverage-*.\*
+docs/screenshots/
+
+# Indice vettoriale locale (non versionare)
+ruvector.db
+>>>>>>> .merge_file_WGDx9S

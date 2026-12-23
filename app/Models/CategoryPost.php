@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Modules\Xot\Contracts\ProfileContract;
 
@@ -46,7 +46,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property ProfileContract|null $updater
  *
  * @method static CategoryPost|null first()
- * @method static Collection<int, CategoryPost> get()
+ * @method static EloquentCollection<int, CategoryPost> get()
  * @method static CategoryPost create(array<string, mixed> $attributes = [])
  * @method static CategoryPost firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|CategoryPost where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')

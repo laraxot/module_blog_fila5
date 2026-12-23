@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -49,15 +49,15 @@ use function Safe\json_decode;
  * Modules\Blog\Models\Article.
  *
  * @property Profile|null $author
- * @property Collection<int, Category> $categories
+ * @property EloquentCollection<int, Category> $categories
  * @property int|null $categories_count
- * @property Collection<int, Comment> $comments
+ * @property EloquentCollection<int, Comment> $comments
  * @property int|null $comments_count
  * @property string $human_read_time
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
- * @property Collection<int, Tag> $tags
- * @property Collection<int, Status> $statuses
+ * @property EloquentCollection<int, Tag> $tags
+ * @property EloquentCollection<int, Status> $statuses
  * @property int|null $statuses_count
  * @property int|null $tags_count
  * @property UserContract|null $user
@@ -115,9 +115,9 @@ use function Safe\json_decode;
  * @property Carbon|null $closed_at
  * @property Category|null $category
  * @property string $main_image
- * @property Collection<int, Rating> $ratings
+ * @property EloquentCollection<int, Rating> $ratings
  * @property int|null $ratings_count
- * @property mixed $translations
+ * @property array<string, array<string, mixed>> $translations
  * @property string|null $rewarded_at
  *
  * @method static \Illuminate\Database\Eloquent\Builder|Article whereAuthorId($value)
@@ -204,7 +204,7 @@ use function Safe\json_decode;
  * @property string $sum_credit_no
  * @property int $count_credit_yes
  * @property int $count_credit_no
- * @property Collection<int, CommentNotificationSubscription> $notificationSubscriptions
+ * @property EloquentCollection<int, CommentNotificationSubscription> $notificationSubscriptions
  * @property int|null $notification_subscriptions_count
  *
  * @method static EloquentBuilder<static>|Article whereCountCreditNo($value)
@@ -219,7 +219,7 @@ use function Safe\json_decode;
  * @method static EloquentBuilder<static>|Article whereType($value)
  * @method static EloquentBuilder<static>|Article withAnyTagsOfType(array<string, mixed>|string $type)
  * @method static Article|null first()
- * @method static Collection<int, Article> get()
+ * @method static EloquentCollection<int, Article> get()
  * @method static Article create(array<string, mixed> $attributes = [])
  * @method static Article firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Article where((string|\Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
@@ -356,11 +356,11 @@ class Article extends BaseModel implements Commentable, Feedable, HasTranslation
     /**
      * Restituisce tutti i feed item.
      *
-     * @return Collection<int, Article>
+     * @return EloquentCollection<int, Article>
      */
-    public static function getAllFeedItems(): Collection
+    public static function getAllFeedItems(): EloquentCollection
     {
-        /** @var Collection<int, Article> $result */
+        /** @var EloquentCollection<int, Article> $result */
         $result = static::latest()->take(150)->get();
 
         return $result;

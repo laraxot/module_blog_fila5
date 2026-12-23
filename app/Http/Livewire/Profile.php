@@ -33,7 +33,6 @@ class Profile extends XotBasePage implements HasForms
 
     public BlogProfile $profile;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
     // protected static string $view = 'filament.pages.edit-company';
 

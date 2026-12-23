@@ -23,7 +23,6 @@ class BannerResource extends XotBaseResource
     // use Translatable;
     protected static ?string $model = Banner::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'ui-starbanner';
 
     /**
      * Ritorna i campi del form (compatibilità con XotBaseResource).

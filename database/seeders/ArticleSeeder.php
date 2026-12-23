@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Blog\Database\Seeders;
 
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -58,9 +58,9 @@ class ArticleSeeder extends Seeder
     /**
      * @param array<string, mixed> $data
      *
-     * @return Collection<int, Article>
+     * @return EloquentCollection<int, Article>
      */
-    private function createArticle(array $data = []): Collection
+    private function createArticle(array $data = []): EloquentCollection
     {
         $date = $this->date->subDay();
 
@@ -89,11 +89,11 @@ class ArticleSeeder extends Seeder
         Assert::methodExists($factory, 'create', 'Factory must have create method');
 
         $result = $factory->create($mergedData);
-        if ($result instanceof Collection) {
+        if ($result instanceof EloquentCollection) {
             /* @var \Illuminate\Database\Eloquent\Collection<int, Article> */
             return $result;
         }
 
-        return new Collection();
+        return new EloquentCollection();
     }
 }

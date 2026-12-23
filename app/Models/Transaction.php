@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\TransactionFactory;
 use Modules\Media\Models\Media;
@@ -62,7 +62,7 @@ use Webmozart\Assert\Assert;
  * @method static Builder<static>|Transaction whereStocksCount($value)
  * @method static Builder<static>|Transaction whereStocksValue($value)
  * @method static Transaction|null first()
- * @method static Collection<int, Transaction> get()
+ * @method static EloquentCollection<int, Transaction> get()
  * @method static Transaction create(array<string, mixed> $attributes = [])
  * @method static Transaction firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|Transaction where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')

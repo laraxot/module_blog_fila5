@@ -1,8 +1,8 @@
 ---
+created: 2026-04-28
 title: "git merge conflict inventory 2026 04 28"
 type: note
 tags: [documentation]
-created: 2026-09-26
 updated: 2026-09-26
 qmd: "git merge conflict inventory 2026 04 28"
 issues: []

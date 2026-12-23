@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -85,7 +85,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @mixin Model
  *
  * @method static Banner|null first()
- * @method static Collection<int, Banner> get()
+ * @method static EloquentCollection<int, Banner> get()
  * @method static Banner create(array<string, mixed> $attributes = [])
  * @method static Banner firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|Banner where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')

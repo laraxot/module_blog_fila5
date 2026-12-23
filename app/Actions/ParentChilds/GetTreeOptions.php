@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Blog\Actions\ParentChilds;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Modules\Blog\Models\Category;
 use Modules\Blog\Models\Menu;
 use Spatie\QueueableAction\QueueableAction;
@@ -38,13 +38,13 @@ class GetTreeOptions
     private function resolveTreeModels(Category|Menu $model): array
     {
         $collection = $model->tree()->get();
-        Assert::isInstanceOf($collection, Collection::class, 'tree()->get() must return a collection');
+        Assert::isInstanceOf($collection, EloquentCollection::class, 'tree()->get() must return a collection');
 
         if (! method_exists($collection, 'toTree')) {
             return array_values($collection->all());
         }
 
-        /** @var Collection<int, Category|Menu> $models */
+        /** @var EloquentCollection<int, Category|Menu> $models */
         $models = $collection->toTree();
 
         return array_values($models->all());

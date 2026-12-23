@@ -7,7 +7,7 @@ namespace Modules\Blog\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Spatie\Tags\Tag as BaseTag;
 
@@ -42,7 +42,7 @@ use Spatie\Tags\Tag as BaseTag;
  * @method static \Illuminate\Database\Eloquent\Builder|Tag whereUpdatedBy($value)
  * @method static EloquentBuilder|Tag withType(?string $type = null)
  *
- * @property mixed $translations
+ * @property array<string, array<string, mixed>> $translations
  * @property string|null $deleted_at
  * @property string|null $deleted_by
  *
@@ -51,7 +51,7 @@ use Spatie\Tags\Tag as BaseTag;
  * @method static EloquentBuilder|Tag whereJsonContainsLocale(string $column, string $locale, ?mixed $value)
  * @method static EloquentBuilder|Tag whereJsonContainsLocales(string $column, array<string, mixed> $locales, ?mixed $value)
  * @method static Tag|null first()
- * @method static Collection<int, Tag> get()
+ * @method static EloquentCollection<int, Tag> get()
  * @method static Tag create(array<string, mixed> $attributes = [])
  * @method static Tag firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Tag findOrCreate(array<string, string>|string $name, ?string $type = null)

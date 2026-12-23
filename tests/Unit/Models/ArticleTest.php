@@ -14,9 +14,9 @@ declare(strict_types=1);
  * - Content translation support
  */
 
-namespace Tests\Unit\Modules\Blog\Models;
+namespace Modules\Blog\Tests\Unit\Models;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\ArticleFactory;
@@ -24,6 +24,7 @@ use Modules\Blog\Models\Article;
 use PHPUnit\Framework\Attributes\Test;
 use Modules\Blog\Tests\TestCase;
 
+/** @see Modules/Blog/docs/test-location-rule.md#namespace-dei-test */
 class ArticleTest extends TestCase
 {
     use WithFaker;
@@ -273,7 +274,7 @@ class ArticleTest extends TestCase
         $this->createArticle(['title' => 'Second', 'slug' => 'second', 'created_at' => now()]);
         $this->createArticle(['title' => 'Third', 'slug' => 'third', 'created_at' => now()->subDay()]);
 
-        /** @var Collection<int, Article> $ordered */
+        /** @var EloquentCollection<int, Article> $ordered */
         $ordered = Article::orderBy('created_at', 'asc')->get();
 
         $first = $ordered->get(0);

@@ -14,6 +14,7 @@ name('events.show');
 render(function (View $view, string $slug): View {
     $event = app(ThemeComposer::class)->findPublishedEventBySlug($slug);
     abort_unless($event instanceof Article, 404);
+    abort_unless(view()->exists('pub_theme::components.blocks.events.detail'), 404);
 
     return $view->with([
         'event' => $event,
@@ -29,5 +30,5 @@ render(function (View $view, string $slug): View {
     :meta-description="$pageDescription"
     header-active="live"
 >
-    <x-pub_theme::blocks.events.detail :event="$event" />
+    <x-dynamic-component component="pub_theme::blocks.events.detail" :event="$event" />
 </x-layouts.app>
