@@ -10,7 +10,6 @@ use Modules\Blog\Filament\Resources\ProfileResource\Pages\CreateProfile;
 use Modules\Blog\Filament\Resources\ProfileResource\Pages\EditProfile;
 use Modules\Blog\Filament\Resources\ProfileResource\Pages\ListProfiles;
 use Modules\Blog\Filament\Resources\ProfileResource\Pages\ViewProfile;
-use Modules\Blog\Filament\Resources\ProfileResource\RelationManagers\RatingMorphsRelationManager;
 use Modules\Blog\Models\Profile;
 use Modules\User\Filament\Resources\BaseProfileResource;
 
@@ -25,9 +24,9 @@ class ProfileResource extends BaseProfileResource
      */
     public static function getRelations(): array
     {
-        return [
-            RatingMorphsRelationManager::class,
-        ];
+        // RatingMorphsRelationManager usava Profile::ratingMorphs(), relazione che il modello non ha: Visualizza e
+        // Modifica del profilo andavano in 500 (audit di rilascio 17/11/2026).
+        return [];
     }
 
     /**

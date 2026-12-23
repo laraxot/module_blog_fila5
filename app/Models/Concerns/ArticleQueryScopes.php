@@ -93,8 +93,14 @@ trait ArticleQueryScopes
      */
     public function scopeSearch(EloquentBuilder $query, string $searching): EloquentBuilder
     {
-        return $query->where('title', 'LIKE', "%{$searching}%")
-            ->orWhere('content', 'LIKE', "%{$searching}%")
-            ->orWhere('excerpt', 'LIKE', "%{$searching}%");
+        // Raggruppato: senza le parentesi gli orWhere scavalcavano gli altri filtri della query
+        // (es. ->published()->search('x') restituiva anche le bozze che contenevano 'x').
+        $like = '%'.addcslashes($searching, '%_\\').'%';
+
+        return $query->where(static function (EloquentBuilder $where) use ($like): void {
+            $where->where('title', 'LIKE', $like)
+                ->orWhere('content', 'LIKE', $like)
+                ->orWhere('excerpt', 'LIKE', $like);
+        });
     }
 }

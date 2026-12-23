@@ -13,7 +13,41 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'create',
+            'label' => 'Crea',
+        ],
+        'applyFilters' => [
+            'label' => 'Applica filtri',
+        ],
+        'resetFilters' => [
+            'label' => 'Azzera filtri',
+        ],
+        'openFilters' => [
+            'label' => 'Filtri',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Scegli colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Ripristina colonne',
+        ],
+        'reorderRecords' => [
+            'label' => 'Riordina',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
+        'createAnother' => [
+            'label' => 'Crea e aggiungi un altro',
+        ],
+        'cancel' => [
+            'label' => 'Annulla',
         ],
     ],
+    'label' => 'text widget',
 ];

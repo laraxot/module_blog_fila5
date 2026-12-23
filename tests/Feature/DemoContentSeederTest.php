@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Modules\Blog;
 
+use Modules\Blog\Database\Seeders\Demo\DemoArticleCatalog;
 use Illuminate\Support\Facades\App;
 use Modules\Blog\Database\Seeders\DemoContentSeeder;
 use Modules\Blog\Models\Article;
 use Modules\Comment\Models\Comment;
-use Tests\TestCase;
+use Modules\Blog\Tests\TestCase;
 
 /**
  * Demo marketing-ready: post + eventi + commenti morph + media locali.
@@ -18,15 +19,18 @@ class DemoContentSeederTest extends TestCase
 {
 
     /** @var list<string> */
-    protected array $connectionsToTransact = ['blog', 'comment'];
+    protected $connectionsToTransact = ['blog', 'comment'];
 
     public function testDemoContentSeederSetsPostAndEventContentTypes(): void
     {
         app(DemoContentSeeder::class)->run();
 
-        $this->assertSame(8, Article::query()->where('type', 'post')->count());
-        $this->assertSame(6, Article::query()->where('type', 'event')->count());
-        $this->assertSame(0, Article::query()->whereNull('type')->count());
+        // Solo gli articoli del catalogo demo: la tabella del progetto puo' contenere gia' altri articoli
+        $postSlugs = array_column(DemoArticleCatalog::posts(), 'slug');
+        $eventSlugs = array_column(DemoArticleCatalog::events(), 'slug');
+        $this->assertSame(count($postSlugs), Article::query()->whereIn('slug', $postSlugs)->where('type', 'post')->count());
+        $this->assertSame(count($eventSlugs), Article::query()->whereIn('slug', $eventSlugs)->where('type', 'event')->count());
+        $this->assertSame(0, Article::query()->whereIn('slug', [...$postSlugs, ...$eventSlugs])->whereNull('type')->count());
     }
 
     public function testDemoContentHasMediaCreditsAndNoLorem(): void

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 use Modules\Blog\Actions\Article\FilterArticleContentBlocksExceptAction;
 use Modules\Blog\Actions\Article\FilterArticleContentBlocksOnlyAction;
@@ -241,6 +242,10 @@ class Article extends BaseModel implements Commentable, Feedable, HasTranslation
     use HasRating;
     use HasTags;
     use HasTranslations;
+
+    // La tabella articles ha deleted_at e i mercati Predict (stessa tabella) erano gia' soft-deleted:
+    // senza il trait, Article li mostrava e delete() li cancellava davvero.
+    use SoftDeletes;
 
     /**
      * Parental STI: la colonna `type` distingue i contenuti (`post` = Novita', `event` = Eventi).

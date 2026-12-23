@@ -22,7 +22,7 @@ use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\ArticleFactory;
 use Modules\Blog\Models\Article;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCase;
+use Modules\Blog\Tests\TestCase;
 
 class ArticleTest extends TestCase
 {
@@ -34,7 +34,7 @@ class ArticleTest extends TestCase
      *
      * @var list<string>
      */
-    protected array $connectionsToTransact = ['blog', 'fixcity', 'mariadb'];
+    protected $connectionsToTransact = ['blog', 'fixcity', 'mariadb'];
 
     protected Article $article;
 
@@ -314,11 +314,13 @@ class ArticleTest extends TestCase
     #[Test]
     public function it_can_be_paginated(): void
     {
+        $before = Article::query()->count();
         ArticleFactory::new()->count(25)->create();
 
         $paginated = Article::paginate(10);
 
-        $this->assertEquals(25, $paginated->total());
+        // La tabella del progetto puo' avere gia' articoli: contano i 25 in piu'
+        $this->assertEquals($before + 25, $paginated->total());
         $this->assertLessThanOrEqual(10, $paginated->perPage());
     }
 }

@@ -6,7 +6,7 @@ namespace Tests\Feature\Modules\Blog;
 
 use Modules\Blog\Actions\Article\ResolveArticleBodyAction;
 use Modules\Blog\Models\Article;
-use Tests\TestCase;
+use Modules\Blog\Tests\TestCase;
 
 /**
  * The public article body keeps every editor block (title, paragraph, image, image_spatie, ...),

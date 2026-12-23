@@ -185,8 +185,7 @@ class ThemeComposer
      */
     public function getArticlesFeatured(int $number = 6): Collection
     {
-        dddx('wip con article data');
-
+        // Prima c'era dddx('wip ...'): qualunque vista che chiamava questo metodo si fermava con un dump
         return $this->getFeaturedArticles($number);
     }
 

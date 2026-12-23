@@ -6,9 +6,9 @@ namespace Tests\Feature\Modules\Blog;
 
 use Modules\Blog\Database\Seeders\DemoContentSeeder;
 use Modules\Blog\Models\Article;
+use Modules\Blog\Tests\TestCase;
 use Modules\Blog\View\Composers\ThemeComposer;
 use Modules\Cms\Actions\ResolvePageAction;
-use Tests\TestCase;
 
 /**
  * Behaviour under test: FO /it/blog Novità — type=post only, featured read-only, detail SEO.
@@ -18,7 +18,7 @@ use Tests\TestCase;
 class BlogFrontOfficeNovitaTest extends TestCase
 {
     /** @var list<string> */
-    protected array $connectionsToTransact = ['blog', 'comment'];
+    protected $connectionsToTransact = ['blog', 'comment'];
 
     public function test_paginated_and_featured_posts_are_content_type_post_only(): void
     {
@@ -76,6 +76,7 @@ class BlogFrontOfficeNovitaTest extends TestCase
 
     public function test_blog_index_http_shows_featured_and_explore(): void
     {
+        $this->skipUnlessThemeView('pub_theme::components.blocks.blog.index');
         app(DemoContentSeeder::class)->run();
 
         $response = $this->get('/it/blog');
@@ -88,6 +89,7 @@ class BlogFrontOfficeNovitaTest extends TestCase
 
     public function test_blog_detail_http_uses_article_title_and_shows_credit(): void
     {
+        $this->skipUnlessThemeView('pub_theme::components.blocks.blog.index');
         app(DemoContentSeeder::class)->run();
 
         $slug = 'piano-asfaltature-autunno';

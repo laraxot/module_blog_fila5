@@ -125,6 +125,9 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'value' => [
+            'label' => 'Valore',
+        ],
     ],
     'actions' => [
         'create' => [
@@ -173,7 +176,7 @@ return [
         'reorderRecords' => [
             'tooltip' => '',
             'icon' => 'reorderRecords',
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
         ],
         'logout' => [
             'tooltip' => '',
@@ -256,7 +259,26 @@ return [
             'tooltip' => '',
         ],
         'createAnother' => [
-            'tooltip' => 'createAnother',
+            'tooltip' => 'Crea e aggiungi un altro',
+            'label' => 'Crea e aggiungi un altro',
+        ],
+        'applyFilters' => [
+            'label' => 'Applica filtri',
+        ],
+        'resetFilters' => [
+            'label' => 'Azzera filtri',
+        ],
+        'openFilters' => [
+            'label' => 'Filtri',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Scegli colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Ripristina colonne',
         ],
     ],
     'validation' => [

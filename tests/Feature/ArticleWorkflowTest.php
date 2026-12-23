@@ -22,7 +22,7 @@ use Modules\Blog\Database\Factories\ArticleFactory;
 use Modules\Blog\Models\Article;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\User;
-use Tests\TestCase;
+use Modules\Blog\Tests\TestCase;
 
 class ArticleWorkflowTest extends TestCase
 {

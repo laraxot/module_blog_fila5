@@ -6,31 +6,47 @@ return [
     'navigation' => [
         'name' => 'Text Widget',
         'plural' => 'Text Widgets',
-        'group' => [
-            'name' => 'Content',
+        'group' => 'Content',
+        'sort' => 97,
+        'icon' => 'heroicon-o-document-text',
+        'label' => 'Text blocks',
+    ],
+    'actions' => [
+        'create' => [
+            'label' => 'Create',
+        ],
+        'applyFilters' => [
+            'label' => 'Apply filters',
+        ],
+        'resetFilters' => [
+            'label' => 'Reset filters',
+        ],
+        'openFilters' => [
+            'label' => 'Filters',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Apply columns',
+        ],
+        'openColumnManager' => [
+            'label' => 'Choose columns',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reset columns',
+        ],
+        'reorderRecords' => [
+            'label' => 'Reorder',
+        ],
+        'profile' => [
+            'label' => 'Profile',
+        ],
+        'logout' => [
+            'label' => 'Log out',
+        ],
+        'createAnother' => [
+            'label' => 'Create & create another',
+        ],
+        'cancel' => [
+            'label' => 'Cancel',
         ],
     ],
-    // 'fields' => [
-    //     'name' => 'Nome',
-    //     'guard_name' => 'Guard',
-    //     'permissions' => 'Permessi',
-    //     'roles' => 'Ruoli',
-    //     'updated_at' => 'Aggiornato il',
-    //     'first_name' => 'Nome',
-    //     'last_name' => 'Cognome',
-    // ],
-    // 'actions' => [
-    //     'import' => [
-    //         'fields' => [
-    //             'import_file' => 'Seleziona un file XLS o CSV da caricare',
-    //         ],
-    //     ],
-    //     'export' => [
-    //         'filename_prefix' => 'Aree al',
-    //         'columns' => [
-    //             'name' => 'Nome area',
-    //             'parent_name' => 'Nome area livello superiore',
-    //         ],
-    //     ],
-    // ],
 ];

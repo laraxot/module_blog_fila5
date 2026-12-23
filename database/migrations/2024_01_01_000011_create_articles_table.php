@@ -16,7 +16,7 @@ return new class extends XotBaseMigration {
         $this->tableCreate(
             static function (Blueprint $table): void {
                 $table->increments('id');
-                $table->string('title')->unique();
+                $table->string('title'); // non unico: e' un testo tradotto, l'unicita' e' dello slug (update_articles_table)
                 $table->text('content')->nullable();
                 $table->string('picture')->nullable();
                 $table->unsignedInteger('category_id')->nullable()->index();

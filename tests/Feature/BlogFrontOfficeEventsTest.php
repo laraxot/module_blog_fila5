@@ -6,9 +6,9 @@ namespace Tests\Feature\Modules\Blog;
 
 use Modules\Blog\Database\Seeders\DemoContentSeeder;
 use Modules\Blog\Models\Article;
+use Modules\Blog\Tests\TestCase;
 use Modules\Blog\View\Composers\ThemeComposer;
 use Modules\Cms\Actions\ResolvePageAction;
-use Tests\TestCase;
 
 /**
  * Behaviour: FO /it/events — type=event only, featured read-only, detail SEO.
@@ -17,9 +17,8 @@ use Tests\TestCase;
  */
 class BlogFrontOfficeEventsTest extends TestCase
 {
-
     /** @var list<string> */
-    protected array $connectionsToTransact = ['blog', 'comment'];
+    protected $connectionsToTransact = ['blog', 'comment'];
 
     public function test_paginated_and_featured_events_are_type_event_only(): void
     {
@@ -76,6 +75,7 @@ class BlogFrontOfficeEventsTest extends TestCase
 
     public function test_events_index_http_shows_featured_and_explore(): void
     {
+        $this->skipUnlessThemeView('pub_theme::components.blocks.events.index');
         app(DemoContentSeeder::class)->run();
 
         $response = $this->get('/it/events');
@@ -87,6 +87,7 @@ class BlogFrontOfficeEventsTest extends TestCase
 
     public function test_events_detail_http_uses_article_title(): void
     {
+        $this->skipUnlessThemeView('pub_theme::components.blocks.events.index');
         app(DemoContentSeeder::class)->run();
 
         $slug = 'festa-delle-associazioni';

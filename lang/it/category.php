@@ -67,7 +67,38 @@ return [
         'logout' => [
             'tooltip' => '',
             'icon' => 'logout',
-            'label' => 'logout',
+            'label' => 'Esci',
+        ],
+        'applyFilters' => [
+            'label' => 'Applica filtri',
+        ],
+        'resetFilters' => [
+            'label' => 'Azzera filtri',
+        ],
+        'openFilters' => [
+            'label' => 'Filtri',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Scegli colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Ripristina colonne',
+        ],
+        'reorderRecords' => [
+            'label' => 'Riordina',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'createAnother' => [
+            'label' => 'Crea e aggiungi un altro',
+        ],
+        'cancel' => [
+            'label' => 'Annulla',
         ],
     ],
+    'label' => 'category',
 ];

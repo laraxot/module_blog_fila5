@@ -6,9 +6,10 @@ return [
     'navigation' => [
         'name' => 'Profile',
         'plural' => 'Profiles',
-        'group' => [
-            'name' => 'Content',
-        ],
+        'group' => 'Content',
+        'sort' => 56,
+        'icon' => 'heroicon-o-user',
+        'label' => 'Profile',
     ],
     'fields' => [
         'type' => 'Type',
@@ -23,7 +24,6 @@ return [
         'email' => 'email',
         'is_active' => 'active?',
     ],
-
     'setting' => [
         'date' => 'Date',
         'action' => 'Action',

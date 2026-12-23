@@ -10,8 +10,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Modules\Blog\Models\Article;
+use Modules\Blog\Tests\TestCase;
 use Modules\Blog\View\Composers\ThemeComposer;
-use Tests\TestCase;
 
 /**
  * Public Novità and Eventi listings: every published item is reachable through a length-aware pager,
@@ -21,7 +21,7 @@ use Tests\TestCase;
 final class ThemeArticleListingTest extends TestCase
 {
     /** @var list<string> */
-    protected array $connectionsToTransact = ['blog'];
+    protected $connectionsToTransact = ['blog'];
 
     /** `articles.type` (Parental STI) exists in the cloned schema; a full migrate would run DDL inside the transaction. */
     protected function runTestingMigrations(): void {}
@@ -75,6 +75,7 @@ final class ThemeArticleListingTest extends TestCase
 
     public function test_blog_index_block_renders_a_pager_that_links_every_page(): void
     {
+        $this->skipUnlessThemeView('pub_theme::components.blocks.blog.index');
         foreach (range(1, 15) as $index) {
             $this->makeArticle('post', 'Pager post '.$index, Carbon::now()->subDays($index));
         }
@@ -91,6 +92,7 @@ final class ThemeArticleListingTest extends TestCase
 
     public function test_events_index_block_renders_a_pager_when_events_exceed_one_page(): void
     {
+        $this->skipUnlessThemeView('pub_theme::components.blocks.events.index');
         foreach (range(1, 11) as $index) {
             $this->makeArticle('event', 'Pager event '.$index, Carbon::now()->subMonth(), Carbon::now()->addDays($index));
         }
