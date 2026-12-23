@@ -18,7 +18,4 @@ use Modules\Xot\Filament\Pages\XotBaseDashboard;
  *
  * Canon: docs/wiki/guidelines/xotbase-extension-rules.md
  */
-class Dashboard extends XotBaseDashboard
-{
-
-}
+class Dashboard extends XotBaseDashboard {}

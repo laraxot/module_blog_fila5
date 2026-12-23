@@ -40,24 +40,23 @@ class ArticleSeeder extends Seeder
         }
 
         // Featured posts
-        for ($i = 0; $i < 2; ++$i) {
+        for ($i = 0; $i < 2; $i++) {
             $this->createArticle(['is_featured' => 1]);
         }
 
         // Published posts
-        for ($i = 0; $i < 26; ++$i) {
+        for ($i = 0; $i < 26; $i++) {
             $this->createArticle();
         }
 
         // Draft posts
-        for ($i = 0; $i < 2; ++$i) {
+        for ($i = 0; $i < 2; $i++) {
             $this->createArticle(['published_at' => null]);
         }
     }
 
     /**
-     * @param array<string, mixed> $data
-     *
+     * @param  array<string, mixed>  $data
      * @return EloquentCollection<int, Article>
      */
     private function createArticle(array $data = []): EloquentCollection
@@ -94,6 +93,6 @@ class ArticleSeeder extends Seeder
             return $result;
         }
 
-        return new EloquentCollection();
+        return new EloquentCollection;
     }
 }

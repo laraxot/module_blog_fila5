@@ -68,8 +68,7 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @param EloquentCollection<int, Rating> $ratings
-     *
+     * @param  EloquentCollection<int, Rating>  $ratings
      * @return list<array<int|float|bool|string|null>>
      */
     private function buildRatingRows(Article $article, EloquentCollection $ratings): array
@@ -87,8 +86,7 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @param EloquentCollection<int, Rating> $ratings
-     *
+     * @param  EloquentCollection<int, Rating>  $ratings
      * @return array<int|float|bool|string|null>
      */
     private function buildRatingRow(
@@ -149,7 +147,7 @@ class ShowArticleCommand extends Command
     }
 
     /**
-     * @param EloquentCollection<int, Rating> $ratings
+     * @param  EloquentCollection<int, Rating>  $ratings
      */
     private function loadRatingAggregates(
         Article $article,

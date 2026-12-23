@@ -59,7 +59,7 @@ final class ListPublishedArticlePathsAction implements SitemapLastModifiedContra
      *
      * @see Modules/Seo/docs/adr/0002-search-engine-presence.md
      *
-     * @return array<string, DateTimeInterface>
+     * @return array<string, string>
      */
     public function lastModified(): array
     {
@@ -73,14 +73,14 @@ final class ListPublishedArticlePathsAction implements SitemapLastModifiedContra
 
     /**
      * @param  Collection<string, mixed>  $dates  slug => updated_at
-     * @return array<string, DateTimeInterface>
+     * @return array<string, string>
      */
     private function dates(string $section, Collection $dates): array
     {
         $result = [];
         foreach ($dates as $slug => $updatedAt) {
             if (is_string($slug) && $slug !== '' && $updatedAt instanceof DateTimeInterface) {
-                $result[$section.'/'.rawurlencode($slug)] = $updatedAt;
+                $result[$section.'/'.rawurlencode($slug)] = $updatedAt->format(DateTimeInterface::ATOM);
             }
         }
 

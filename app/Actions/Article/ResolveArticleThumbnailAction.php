@@ -13,7 +13,7 @@ final class ResolveArticleThumbnailAction
 
     public function execute(Article $article): string
     {
-        if (null !== $article->getMedia()->first()) {
+        if ($article->getMedia()->first() !== null) {
             return $article->getMedia()->first()->getUrl();
         }
 

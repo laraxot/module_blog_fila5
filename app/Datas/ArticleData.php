@@ -46,7 +46,7 @@ class ArticleData extends Data implements \Stringable
     public ArticleDataHydrated $hydrated;
 
     /**
-     * @param array<int|string, mixed>|string $title
+     * @param  array<int|string, mixed>|string  $title
      */
     public function __construct(
         ArticleDataCore $core,
@@ -71,7 +71,7 @@ class ArticleData extends Data implements \Stringable
     }
 
     /**
-     * @param array<string, mixed> $payload
+     * @param  array<string, mixed>  $payload
      */
     public static function fromPayload(array $payload): static
     {
@@ -84,7 +84,7 @@ class ArticleData extends Data implements \Stringable
 
     public static function from(mixed ...$payloads): static
     {
-        if (1 === count($payloads) && is_array($payloads[0])) {
+        if (count($payloads) === 1 && is_array($payloads[0])) {
             /** @var array<string, mixed> $singlePayload */
             $singlePayload = $payloads[0];
 
@@ -102,7 +102,7 @@ class ArticleData extends Data implements \Stringable
     public function url(string $type): string
     {
         $lang = app()->getLocale();
-        if ('show' === $type) {
+        if ($type === 'show') {
             return '/'.$lang.'/article/'.$this->slug;
         }
 
@@ -126,7 +126,7 @@ class ArticleData extends Data implements \Stringable
     private function buildHydratedData(): ArticleDataHydrated
     {
         $categories = app(GetBloodline::class)->execute($this->categoryId);
-        $closedAtDate = null !== $this->closedAt ? Carbon::parse($this->closedAt)->format('Y-m-d') : null;
+        $closedAtDate = $this->closedAt !== null ? Carbon::parse($this->closedAt)->format('Y-m-d') : null;
 
         $article = ArticleDataHydrator::findByUuid($this->uuid);
 
@@ -150,7 +150,7 @@ class ArticleData extends Data implements \Stringable
     }
 
     /**
-     * @param array<int|string, mixed>|string $title
+     * @param  array<int|string, mixed>|string  $title
      */
     private static function resolveTitle(array|string $title): string
     {

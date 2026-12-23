@@ -20,6 +20,7 @@ use Modules\Media\Models\Media;
 use Modules\Xot\Contracts\ProfileContract;
 use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 use Spatie\Translatable\HasTranslations;
+use Staudenmeir\LaravelAdjacencyList\Eloquent\Collection;
 use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
 
 /**
@@ -56,35 +57,35 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property Carbon|null $deleted_at
  * @property string|null $deleted_by
  * @property string|null $parent_id
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $children
+ * @property Collection<int, Category> $children
  * @property int|null $children_count
  * @property Category|null $parent
  * @property mixed $post_counter
  * @property array<string, array<string, mixed>> $translations
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $ancestors The model's recursive parents.
+ * @property Collection<int, Category> $ancestors The model's recursive parents.
  * @property int|null $ancestors_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $ancestorsAndSelf The model's recursive parents and itself.
+ * @property Collection<int, Category> $ancestorsAndSelf The model's recursive parents and itself.
  * @property int|null $ancestors_and_self_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $bloodline The model's ancestors, descendants and itself.
+ * @property Collection<int, Category> $bloodline The model's ancestors, descendants and itself.
  * @property int|null $bloodline_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $childrenAndSelf The model's direct children and itself.
+ * @property Collection<int, Category> $childrenAndSelf The model's direct children and itself.
  * @property int|null $children_and_self_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $descendants The model's recursive children.
+ * @property Collection<int, Category> $descendants The model's recursive children.
  * @property int|null $descendants_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $descendantsAndSelf The model's recursive children and itself.
+ * @property Collection<int, Category> $descendantsAndSelf The model's recursive children and itself.
  * @property int|null $descendants_and_self_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $parentAndSelf The model's direct parent and itself.
+ * @property Collection<int, Category> $parentAndSelf The model's direct parent and itself.
  * @property int|null $parent_and_self_count
  * @property Category|null $rootAncestor The model's topmost parent.
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $siblings The parent's other children.
+ * @property Collection<int, Category> $siblings The parent's other children.
  * @property int|null $siblings_count
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $siblingsAndSelf All the parent's children.
+ * @property Collection<int, Category> $siblingsAndSelf All the parent's children.
  * @property int|null $siblings_and_self_count
  * @property array<string, mixed>|null $description
  * @property Carbon|null $deleted_at
  * @property string|null $deleted_by
  * @property string|null $parent_id
- * @property \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, Category> $children
+ * @property Collection<int, Category> $children
  *
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Collection<int, static> all($columns = ['*'])
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder|Category breadthFirst()

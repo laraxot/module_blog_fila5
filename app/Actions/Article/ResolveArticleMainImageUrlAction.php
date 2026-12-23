@@ -23,7 +23,7 @@ final class ResolveArticleMainImageUrlAction
             return Storage::url(SafeStringCastAction::cast($article->main_image_upload));
         }
 
-        if (null !== $article->main_image_url) {
+        if ($article->main_image_url !== null) {
             return SafeStringCastAction::cast($article->main_image_url);
         }
 

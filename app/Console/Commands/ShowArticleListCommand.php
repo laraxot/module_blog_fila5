@@ -30,7 +30,7 @@ class ShowArticleListCommand extends Command
 
         $rows = Article::all(['id', 'title'])->map($map);
 
-        if (0 === \count($rows)) {
+        if (\count($rows) === 0) {
             $this->newLine();
             $this->warn('⚡ No products in the stock');
             $this->newLine();

@@ -18,6 +18,5 @@ class ArticleDataCore extends Data
         public ?string $publishedAt,
         public ?string $url,
         public ?string $closedAt,
-    ) {
-    }
+    ) {}
 }

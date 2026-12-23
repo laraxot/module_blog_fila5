@@ -38,7 +38,6 @@ class Setting extends Component implements HasActions, HasForms
     /** @var array<string, mixed> */
     public array $data = [];
 
-
     public function mount(Profile $model, string $tpl = 'v1'): void
     {
         $this->model = $model;

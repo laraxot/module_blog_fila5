@@ -6,12 +6,8 @@ namespace Modules\Blog\Tests\Feature;
 
 use Modules\Blog\Actions\Article\ResolveArticleBodyAction;
 use Modules\Blog\Models\Article;
-<<<<<<< .merge_file_3cAcft
-use Modules\Blog\Tests\TestCase;
-=======
 use PHPUnit\Framework\Attributes\Group;
 use Tests\TestCase;
->>>>>>> .merge_file_kusHci
 
 /**
  * The public article body keeps every editor block (title, paragraph, image, image_spatie, ...),

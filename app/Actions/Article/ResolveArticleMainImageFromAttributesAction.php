@@ -12,7 +12,7 @@ final class ResolveArticleMainImageFromAttributesAction
     use QueueableAction;
 
     /**
-     * @param array<string, mixed> $attributes
+     * @param  array<string, mixed>  $attributes
      */
     public function execute(array $attributes): string
     {

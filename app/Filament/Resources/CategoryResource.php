@@ -18,7 +18,6 @@ class CategoryResource extends LangBaseResource
 
     // protected static ?string $model = Category::class;
 
-
     // protected static ?string $navigationGroup = 'Content';
 
     /**

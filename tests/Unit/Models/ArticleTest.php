@@ -21,8 +21,8 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\ArticleFactory;
 use Modules\Blog\Models\Article;
-use PHPUnit\Framework\Attributes\Test;
 use Modules\Blog\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /** @see Modules/Blog/docs/test-location-rule.md#namespace-dei-test */
 class ArticleTest extends TestCase

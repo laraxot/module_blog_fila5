@@ -5,11 +5,7 @@ declare(strict_types=1);
 namespace Modules\Blog\Models;
 
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
-<<<<<<< .merge_file_eQY4Q1
-use Illuminate\Database\Eloquent\Collection;
-=======
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
->>>>>>> .merge_file_d0jPB3
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Support\Carbon;

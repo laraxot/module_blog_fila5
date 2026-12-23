@@ -12,7 +12,8 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * Prima il secondo articolo con lo stesso titolo andava in "Duplicate entry ... articles_title_unique".
  * Forward-only: toglie solo l'indice.
  */
-return new class extends XotBaseMigration {
+return new class extends XotBaseMigration
+{
     protected ?string $model_class = Article::class;
 
     public function up(): void

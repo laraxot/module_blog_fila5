@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Blog\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 use Modules\Blog\Models\Tag;
 
 /**
@@ -17,7 +18,7 @@ class TagFactory extends Factory
     public function definition(): array
     {
         $word = $this->faker->word();
-        $slug = \Illuminate\Support\Str::slug($word);
+        $slug = Str::slug($word);
 
         return [
             'name' => [$word],

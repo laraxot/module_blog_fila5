@@ -52,12 +52,12 @@ final class ArticleFormMainGridSchema
                 ->required(),
             DateTimePicker::make('event_start_date')
                 ->label('Inizio evento')
-                ->visible(static fn (Get $get): bool => 'event' === $get('type'))
-                ->required(static fn (Get $get): bool => 'event' === $get('type')),
+                ->visible(static fn (Get $get): bool => $get('type') === 'event')
+                ->required(static fn (Get $get): bool => $get('type') === 'event'),
             DateTimePicker::make('event_end_date')
                 ->label('Fine evento')
-                ->visible(static fn (Get $get): bool => 'event' === $get('type'))
-                ->required(static fn (Get $get): bool => 'event' === $get('type'))
+                ->visible(static fn (Get $get): bool => $get('type') === 'event')
+                ->required(static fn (Get $get): bool => $get('type') === 'event')
                 ->after('event_start_date'),
             DateTimePicker::make('published_at')
                 ->columnSpan(1)

@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace Modules\Blog\View\Composers\Data;
 
-use Modules\Blog\View\Composers\Queries\ThemeCategoryQueries;
-
 use Illuminate\Support\Collection;
 use Modules\Blog\Models\Category;
+use Modules\Blog\View\Composers\Queries\ThemeCategoryQueries;
 
 final class ThemeCategoryBag
 {
     public function __construct(
-        private readonly ThemeCategoryQueries $categoryQueries = new ThemeCategoryQueries(),
-    ) {
-    }
+        private readonly ThemeCategoryQueries $categoryQueries = new ThemeCategoryQueries,
+    ) {}
 
     /**
      * @return Collection<int, Category>

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Blog\Tests\Feature;
 
-use Modules\Blog\Database\Seeders\Demo\DemoArticleCatalog;
 use Illuminate\Support\Facades\App;
+use Modules\Blog\Database\Seeders\Demo\DemoArticleCatalog;
 use Modules\Blog\Database\Seeders\DemoContentSeeder;
 use Modules\Blog\Models\Article;
-use Modules\Comment\Models\Comment;
 use Modules\Blog\Tests\TestCase;
+use Modules\Comment\Models\Comment;
 
 /**
  * Demo marketing-ready: post + eventi + commenti morph + media locali.

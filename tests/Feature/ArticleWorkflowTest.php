@@ -20,9 +20,9 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
 use Modules\Blog\Database\Factories\ArticleFactory;
 use Modules\Blog\Models\Article;
+use Modules\Blog\Tests\TestCase;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\User;
-use Modules\Blog\Tests\TestCase;
 
 /** @see Modules/Blog/docs/test-location-rule.md#namespace-dei-test */
 class ArticleWorkflowTest extends TestCase

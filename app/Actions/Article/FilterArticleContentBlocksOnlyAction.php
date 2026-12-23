@@ -12,8 +12,7 @@ final class FilterArticleContentBlocksOnlyAction
     use QueueableAction;
 
     /**
-     * @param array<int, string> $nameBlocks
-     *
+     * @param  array<int, string>  $nameBlocks
      * @return array<int, array<string, mixed>>
      */
     public function execute(Article $article, array $nameBlocks): array
@@ -28,8 +27,8 @@ final class FilterArticleContentBlocksOnlyAction
     }
 
     /**
-     * @param array<string, mixed> $value
-     * @param array<int, string>   $nameBlocks
+     * @param  array<string, mixed>  $value
+     * @param  array<int, string>  $nameBlocks
      */
     private function matchesAnyType(array $value, array $nameBlocks): bool
     {

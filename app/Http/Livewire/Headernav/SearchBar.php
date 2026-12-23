@@ -24,7 +24,7 @@ class SearchBar extends Component
 
         $results = [];
 
-        if ('' !== $this->search && '0' !== $this->search) {
+        if ($this->search !== '' && $this->search !== '0') {
             $results = Article::query()
                 ->whereIn('type', ['post', 'event'])
                 ->published()

@@ -20,13 +20,13 @@ final class ResolveArticleTranslationAction
         if (! $article->isTranslatableAttribute($key)) {
             $value = $article->getAttribute($key);
 
-            return null !== $value ? SafeStringCastAction::cast($value) : null;
+            return $value !== null ? SafeStringCastAction::cast($value) : null;
         }
 
         $translations = $article->getTranslations($key);
         $translation = $translations[$locale] ?? '';
 
-        if ('' !== $translation || ! $useFallbackLocale) {
+        if ($translation !== '' || ! $useFallbackLocale) {
             return $this->castTranslationValue($translation);
         }
 
