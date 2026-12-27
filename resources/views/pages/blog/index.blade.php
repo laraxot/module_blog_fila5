@@ -36,7 +36,7 @@ new class extends Component
 
 {{-- Owner: Blog Folio. Copy/SEO: CMS JSON blog.index. Dati: ThemeComposer type=post. --}}
 <x-layouts.app :title="$pageTitle" :meta-description="$pageDescription" header-active="novita">
-    @volt('blog.index')
+    @volt('blog.module.index')
     <div class="page-content content" data-dc data-slug="blog.index" data-side="content">
         <x-page side="content" :slug="$this->pageSlug" :data="$this->data" />
     </div>
